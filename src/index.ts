@@ -17,6 +17,11 @@ export default {
     // Health check
     r.route("GET", "/health", () => handleHealth())
 
+    r.route("GET", "/ads.txt", () => new Response(
+      "google.com, pub-4567337816406467, DIRECT, f08c47fec0942fa0",
+      { headers: { "Content-Type": "text/plain; charset=utf-8" } },
+    ))
+
     // HEAD /
     r.route("HEAD", "/", () => handleHead())
 
