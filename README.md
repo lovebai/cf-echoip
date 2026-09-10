@@ -46,7 +46,6 @@ AS15169
 | `GET /coordinates` | 经纬度 |
 | `GET /asn` | ASN 号码 |
 | `GET /asn-org` | ASN 组织 |
-| `GET /port/{port}` | 端口检测（需启用） |
 | `GET /health` | 健康检查 |
 | `?ip=1.2.3.4` | 查询指定 IP 的地理信息 |
 
@@ -62,7 +61,6 @@ npx wrangler deploy
 | 变量 | 说明 |
 |------|------|
 | `IP_HEADERS` | 信任的 IP 头，逗号分隔（如 `X-Real-IP,X-Forwarded-For`） |
-| `PORT_CHECK` | 设为任意值启用端口检测端点 |
 | `REVERSE_LOOKUP` | 设为任意值启用反向域名查询 |
 
 ## 数据来源

@@ -5,7 +5,6 @@ import { renderHTML } from "./html"
 
 export interface Env {
   IP_HEADERS?: string
-  PORT_CHECK?: string
   REVERSE_LOOKUP?: string
 }
 
@@ -188,21 +187,6 @@ export function handleHealth(): Response {
 
 export function handleHead(): Response {
   return new Response(null, { status: 204 })
-}
-
-export function handlePort(request: Request, env: Env, cf: Record<string, unknown>): Response {
-  const url = new URL(request.url)
-  const portStr = url.pathname.replace("/port/", "").split("/")[0]
-  const port = parseInt(portStr, 10)
-
-  if (isNaN(port) || port < 1 || port > 65535) {
-    return jsonResponse({ error: `invalid port: ${portStr}` }, 400)
-  }
-
-  const ip = detectIP(request, getIPHeaders(env), false)
-  const reachable = false
-
-  return jsonResponse({ ip, port, reachable })
 }
 
 export function handleDefault(request: Request, env: Env, cf: Record<string, unknown>): Response {

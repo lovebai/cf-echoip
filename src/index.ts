@@ -3,7 +3,7 @@ import { isCLI } from "./useragent"
 import {
   handleCLI, handleCLICountry, handleCLICountryISO, handleCLICity,
   handleCLICoordinates, handleCLIASN, handleCLIASNOrg,
-  handleJSON, handleHealth, handleHead, handlePort, handleDefault,
+  handleJSON, handleHealth, handleHead, handleDefault,
   Env,
 } from "./handlers"
 
@@ -50,11 +50,6 @@ export default {
     r.route("GET", "/coordinates", () => handleCLICoordinates(request, env, cf))
     r.route("GET", "/asn", () => handleCLIASN(request, env, cf))
     r.route("GET", "/asn-org", () => handleCLIASNOrg(request, env, cf))
-
-    // Port checking
-    if (env.PORT_CHECK) {
-      r.routePrefix("GET", "/port/", () => handlePort(request, env, cf))
-    }
 
     // Default browser handler (must be last)
     r.route("GET", "/", () => handleDefault(request, env, cf))
