@@ -39,9 +39,6 @@ router
 // CLI via Accept: text/plain
 router.route("GET", "/", handleCLI).accept("text/plain")
 
-// CLI /ip
-router.route("GET", "/ip", handleCLI)
-
 // Default browser handler (must be last)
 router.route("GET", "/", handleDefault)
 

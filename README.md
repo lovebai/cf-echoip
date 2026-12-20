@@ -31,7 +31,6 @@ $ curl https://your-worker.workers.dev/json
 | 端点 | 说明 |
 |------|------|
 | `GET /` | 浏览器 → HTML 页面 / curl → 纯文本 IP / `Accept: application/json` → JSON |
-| `GET /ip` | 纯文本 IP |
 | `GET /json` | JSON 格式响应 |
 | `GET /health` | 健康检查 |
 | `GET /ads.txt` | 返回环境变量 `ADS_TXT` 配置内容（未配置时返回 404） |

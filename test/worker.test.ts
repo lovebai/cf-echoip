@@ -104,7 +104,7 @@ test("html: title omits IP address and escapes all dynamic values", () => {
   assert.doesNotMatch(html, /<title>.*203\.0\.113\.1.*<\/title>/)
   assert.doesNotMatch(html, /<script>/)
   assert.match(html, /0\.0000, 0\.0000/)
-  assert.doesNotMatch(html, /href="\/(country|country-iso|city|coordinates|asn|asn-org)"/)
+  assert.doesNotMatch(html, /href="\/(ip|country|country-iso|city|coordinates|asn|asn-org)"/)
   assert.match(html, /href="https:\/\/github\.com\/lovebai\/cf-echoip"/)
 })
 
@@ -202,8 +202,16 @@ test("worker: end-to-end routing, XSS protection, CORS, and custom ?ip handling"
   assert.equal(ads200.status, 200)
   assert.equal(await ads200.text(), "google.com, pub-123, DIRECT, abc")
 
-  // Removed standalone geo endpoints return 404
-  for (const path of ["/country", "/country-iso", "/city", "/coordinates", "/asn", "/asn-org"]) {
+  // Removed standalone endpoints return 404
+  for (const path of [
+    "/ip",
+    "/country",
+    "/country-iso",
+    "/city",
+    "/coordinates",
+    "/asn",
+    "/asn-org",
+  ]) {
     const res = await worker.fetch(makeRequest(`https://ip.example.com${path}`), {})
     assert.equal(res.status, 404, `${path} should return 404`)
   }

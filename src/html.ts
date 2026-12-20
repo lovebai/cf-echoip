@@ -42,8 +42,6 @@ export function renderHTML(data: HTMLData): string {
     `<span class="prompt">$</span>`,
     `<a href="/" class="cmd">curl ${escapeHTML(host)}</a>`,
     `<span class="sep">|</span>`,
-    `<a href="/ip" class="cmd">/ip</a>`,
-    `<span class="sep">|</span>`,
     `<a href="/json" class="cmd">/json</a>`,
   ]
 
