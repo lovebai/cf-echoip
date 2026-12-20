@@ -11,8 +11,8 @@ $ curl https://your-worker.workers.dev
 $ curl https://your-worker.workers.dev/json
 {
   "ip": "203.0.113.1",
-  "ip_decimal": 3405803777,
-  "country": "US",
+  "ip_decimal": "3405803777",
+  "country": "United States",
   "country_iso": "US",
   "country_eu": false,
   "city": "Ashburn",
@@ -24,6 +24,9 @@ $ curl https://your-worker.workers.dev/json
 }
 
 $ curl https://your-worker.workers.dev/country
+United States
+
+$ curl https://your-worker.workers.dev/country-iso
 US
 
 $ curl https://your-worker.workers.dev/city
@@ -40,19 +43,22 @@ AS15169
 | `GET /` | 浏览器 → HTML 页面 / curl → 纯文本 IP / `Accept: application/json` → JSON |
 | `GET /ip` | 纯文本 IP |
 | `GET /json` | JSON 格式响应 |
-| `GET /country` | 国家代码 |
-| `GET /country-iso` | 国家代码 |
+| `GET /country` | 国家名称（如 `United States`） |
+| `GET /country-iso` | 国家 ISO 代码（如 `US`） |
 | `GET /city` | 城市 |
 | `GET /coordinates` | 经纬度 |
 | `GET /asn` | ASN 号码 |
 | `GET /asn-org` | ASN 组织 |
 | `GET /health` | 健康检查 |
-| `?ip=1.2.3.4` | 查询指定 IP 的地理信息 |
+| `GET /ads.txt` | 返回环境变量 `ADS_TXT` 配置内容（未配置时返回 404） |
+| `?ip=1.2.3.4` | 查询指定 IP（返回该 IP 的十进制表示及可选反向域名；不附加客户端的 `request.cf` 地理信息） |
 
-## 部署
+## 部署与开发
 
 ```bash
 npm install
+npm test
+npm run typecheck
 npx wrangler deploy
 ```
 
@@ -61,7 +67,8 @@ npx wrangler deploy
 | 变量 | 说明 |
 |------|------|
 | `IP_HEADERS` | 信任的 IP 头，逗号分隔（如 `X-Real-IP,X-Forwarded-For`） |
-| `REVERSE_LOOKUP` | 设为任意值启用反向域名查询 |
+| `REVERSE_LOOKUP` | 设为任意非空值启用反向域名查询（通过 Cloudflare DoH PTR 解析） |
+| `ADS_TXT` | 可选，`/ads.txt` 端点返回的纯文本内容 |
 
 ## 数据来源
 

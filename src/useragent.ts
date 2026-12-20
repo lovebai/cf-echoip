@@ -5,32 +5,58 @@ export interface UserAgent {
   rawValue?: string
 }
 
+function splitOnce(s: string, sep: string): [string, string | undefined] {
+  const idx = s.indexOf(sep)
+  if (idx === -1) return [s, undefined]
+  return [s.slice(0, idx), s.slice(idx + sep.length)]
+}
+
 export function parseUserAgent(s: string): UserAgent {
-  const parts = s.split("/", 2)
+  const [first, afterSlash] = splitOnce(s, "/")
+  let product = first
   let version: string | undefined
   let comment: string | undefined
-  if (parts.length > 1 && parts[1].length > 0) {
-    const c = parts[1].charCodeAt(0)
+
+  if (afterSlash !== undefined && afterSlash.length > 0) {
+    const c = afterSlash.charCodeAt(0)
     if (c >= 48 && c <= 57) {
-      const rest = parts[1].split(" ", 2)
-      version = rest[0]
-      if (rest.length > 1) comment = rest[1]
+      const [ver, rest] = splitOnce(afterSlash, " ")
+      version = ver
+      if (rest !== undefined && rest.length > 0) comment = rest
     } else {
-      comment = parts[1]
+      comment = afterSlash
     }
-  } else {
-    const sp = s.split(" ", 2)
-    if (sp.length > 1) comment = sp[1]
+  } else if (afterSlash === undefined) {
+    const [head, rest] = splitOnce(s, " ")
+    product = head
+    if (rest !== undefined && rest.length > 0) comment = rest
   }
-  return { product: parts[0], version, comment, rawValue: s }
+
+  return {
+    product: product || undefined,
+    version,
+    comment,
+    rawValue: s,
+  }
 }
 
 const cliProducts = new Set([
-  "curl", "HTTPie", "httpie-go", "Wget", "fetch libfetch",
-  "Go", "Go-http-client", "ddclient", "Mikrotik", "xh",
+  "curl",
+  "httpie",
+  "httpie-go",
+  "wget",
+  "fetch libfetch",
+  "go",
+  "go-http-client",
+  "ddclient",
+  "mikrotik",
+  "xh",
+  "windowspowershell",
+  "powershell",
 ])
 
 export function isCLI(ua: string): boolean {
   const parsed = parseUserAgent(ua)
-  return cliProducts.has(parsed.product ?? "")
+  const product = parsed.product?.toLowerCase() ?? ""
+  return cliProducts.has(product)
 }

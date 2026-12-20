@@ -1,23 +1,23 @@
 export interface CountryInfo {
-  name: string
-  iso: string
+  name?: string
+  iso?: string
   isEU: boolean
 }
 
 export interface CityInfo {
-  name: string
-  latitude: number
-  longitude: number
-  postalCode: string
-  timezone: string
-  metroCode: number
-  regionName: string
-  regionCode: string
+  name?: string
+  latitude?: number
+  longitude?: number
+  postalCode?: string
+  timezone?: string
+  metroCode?: number
+  regionName?: string
+  regionCode?: string
 }
 
 export interface ASNInfo {
-  number: number
-  organization: string
+  number?: number
+  organization?: string
 }
 
 export interface GeoInfo {
@@ -32,32 +32,61 @@ const euCountries = new Set([
   "PL", "PT", "RO", "SK", "SI", "ES", "SE",
 ])
 
+const regionNames =
+  typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function"
+    ? new Intl.DisplayNames(["en"], { type: "region" })
+    : undefined
+
+function parseOptionalString(val: unknown): string | undefined {
+  if (typeof val !== "string") return undefined
+  const trimmed = val.trim()
+  return trimmed.length > 0 ? trimmed : undefined
+}
+
+function parseOptionalNumber(val: unknown): number | undefined {
+  if (val === undefined || val === null || val === "") return undefined
+  const num = Number(val)
+  return Number.isFinite(num) ? num : undefined
+}
+
+function resolveCountryName(iso: string): string {
+  if (!regionNames || !/^[A-Z]{2}$/.test(iso)) return iso
+  try {
+    return regionNames.of(iso) ?? iso
+  } catch {
+    return iso
+  }
+}
+
 export function extractGeoInfo(cf: Record<string, unknown>): GeoInfo {
-  const country = String(cf.country ?? "")
-  const latitude = Number(cf.latitude ?? 0)
-  const longitude = Number(cf.longitude ?? 0)
-  const metroCode = Number(cf.metroCode ?? 0)
-  const asn = Number(cf.asn ?? 0)
+  const rawCountry = parseOptionalString(cf.country)?.toUpperCase()
+  const countryISO = rawCountry && rawCountry !== "XX" ? rawCountry : undefined
+  const countryName = countryISO ? resolveCountryName(countryISO) : undefined
+
+  const latitude = parseOptionalNumber(cf.latitude)
+  const longitude = parseOptionalNumber(cf.longitude)
+  const metroCode = parseOptionalNumber(cf.metroCode)
+  const asn = parseOptionalNumber(cf.asn)
 
   return {
     country: {
-      name: country,
-      iso: country,
-      isEU: country ? euCountries.has(country) : false,
+      name: countryName,
+      iso: countryISO,
+      isEU: countryISO ? euCountries.has(countryISO) : false,
     },
     city: {
-      name: String(cf.city ?? ""),
-      latitude: isNaN(latitude) ? 0 : latitude,
-      longitude: isNaN(longitude) ? 0 : longitude,
-      postalCode: String(cf.postalCode ?? ""),
-      timezone: String(cf.timezone ?? ""),
-      metroCode: isNaN(metroCode) ? 0 : metroCode,
-      regionName: String(cf.region ?? ""),
-      regionCode: String(cf.regionCode ?? ""),
+      name: parseOptionalString(cf.city),
+      latitude,
+      longitude,
+      postalCode: parseOptionalString(cf.postalCode),
+      timezone: parseOptionalString(cf.timezone),
+      metroCode,
+      regionName: parseOptionalString(cf.region),
+      regionCode: parseOptionalString(cf.regionCode),
     },
     asn: {
-      number: isNaN(asn) ? 0 : asn,
-      organization: String(cf.asOrganization ?? ""),
+      number: asn && asn > 0 ? asn : undefined,
+      organization: parseOptionalString(cf.asOrganization),
     },
   }
 }
