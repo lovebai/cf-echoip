@@ -2,8 +2,6 @@
 
 将 [echoip](https://github.com/mpolden/echoip) 重写为 Cloudflare Worker 版本，提供 IP 地址查询服务。
 
-- GitHub 开源地址：[https://github.com/lovebai/cf-echoip](https://github.com/lovebai/cf-echoip)
-
 ## 使用
 
 ```
