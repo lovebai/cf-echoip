@@ -43,6 +43,8 @@ export function renderHTML(data: HTMLData): string {
     `<a href="/" class="cmd">curl ${escapeHTML(host)}</a>`,
     `<span class="sep">|</span>`,
     `<a href="/json" class="cmd">/json</a>`,
+    `<span class="sep">|</span>`,
+    `<a href="https://github.com/lovebai/cf-echoip" target="_blank" rel="noopener noreferrer"  class="cmd">GitHub</a>`,
   ]
 
   return `<!DOCTYPE html>
@@ -93,7 +95,6 @@ ${infoItems.join("\n")}
 <div class="cmds">
 ${cmdItems.join("\n")}
 </div>
-<footer><a href="https://github.com/lovebai/cf-echoip" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </body>
 </html>`
 }
