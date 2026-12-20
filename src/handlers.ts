@@ -215,51 +215,6 @@ export function handleCLI(ctx: AppContext): Response {
   return textResponse(detected.ip)
 }
 
-export async function handleCLICountry(ctx: AppContext): Promise<Response> {
-  const detected = detectIP(ctx)
-  if (detected.error) return textResponse(detected.error, 400)
-  const data = await buildResponseData(ctx, detected)
-  return textResponse(data.country ?? "")
-}
-
-export async function handleCLICountryISO(ctx: AppContext): Promise<Response> {
-  const detected = detectIP(ctx)
-  if (detected.error) return textResponse(detected.error, 400)
-  const data = await buildResponseData(ctx, detected)
-  return textResponse(data.countryISO ?? "")
-}
-
-export async function handleCLICity(ctx: AppContext): Promise<Response> {
-  const detected = detectIP(ctx)
-  if (detected.error) return textResponse(detected.error, 400)
-  const data = await buildResponseData(ctx, detected)
-  return textResponse(data.city ?? "")
-}
-
-export async function handleCLICoordinates(ctx: AppContext): Promise<Response> {
-  const detected = detectIP(ctx)
-  if (detected.error) return textResponse(detected.error, 400)
-  const data = await buildResponseData(ctx, detected)
-  if (data.latitude === undefined || data.longitude === undefined) {
-    return textResponse("")
-  }
-  return textResponse(`${data.latitude.toFixed(6)},${data.longitude.toFixed(6)}`)
-}
-
-export async function handleCLIASN(ctx: AppContext): Promise<Response> {
-  const detected = detectIP(ctx)
-  if (detected.error) return textResponse(detected.error, 400)
-  const data = await buildResponseData(ctx, detected)
-  return textResponse(data.asn ?? "")
-}
-
-export async function handleCLIASNOrg(ctx: AppContext): Promise<Response> {
-  const detected = detectIP(ctx)
-  if (detected.error) return textResponse(detected.error, 400)
-  const data = await buildResponseData(ctx, detected)
-  return textResponse(data.asnOrg ?? "")
-}
-
 export async function handleJSON(ctx: AppContext): Promise<Response> {
   const detected = detectIP(ctx)
   if (detected.error) return jsonResponse({ error: detected.error }, 400)

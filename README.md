@@ -24,18 +24,6 @@ $ curl https://your-worker.workers.dev/json
   "asn": "AS15169",
   "asn_org": "Google LLC"
 }
-
-$ curl https://your-worker.workers.dev/country
-United States
-
-$ curl https://your-worker.workers.dev/country-iso
-US
-
-$ curl https://your-worker.workers.dev/city
-Ashburn
-
-$ curl https://your-worker.workers.dev/asn
-AS15169
 ```
 
 ## 端点
@@ -45,12 +33,6 @@ AS15169
 | `GET /` | 浏览器 → HTML 页面 / curl → 纯文本 IP / `Accept: application/json` → JSON |
 | `GET /ip` | 纯文本 IP |
 | `GET /json` | JSON 格式响应 |
-| `GET /country` | 国家名称（如 `United States`） |
-| `GET /country-iso` | 国家 ISO 代码（如 `US`） |
-| `GET /city` | 城市 |
-| `GET /coordinates` | 经纬度 |
-| `GET /asn` | ASN 号码 |
-| `GET /asn-org` | ASN 组织 |
 | `GET /health` | 健康检查 |
 | `GET /ads.txt` | 返回环境变量 `ADS_TXT` 配置内容（未配置时返回 404） |
 | `?ip=1.2.3.4` | 查询指定 IP（返回该 IP 的十进制表示及可选反向域名；不附加客户端的 `request.cf` 地理信息） |

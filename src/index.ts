@@ -2,12 +2,6 @@ import { Router } from "./router.ts"
 import { isCLI } from "./useragent.ts"
 import {
   handleCLI,
-  handleCLICountry,
-  handleCLICountryISO,
-  handleCLICity,
-  handleCLICoordinates,
-  handleCLIASN,
-  handleCLIASNOrg,
   handleJSON,
   handleHealth,
   handleHead,
@@ -47,14 +41,6 @@ router.route("GET", "/", handleCLI).accept("text/plain")
 
 // CLI /ip
 router.route("GET", "/ip", handleCLI)
-
-// Geo endpoints
-router.route("GET", "/country", handleCLICountry)
-router.route("GET", "/country-iso", handleCLICountryISO)
-router.route("GET", "/city", handleCLICity)
-router.route("GET", "/coordinates", handleCLICoordinates)
-router.route("GET", "/asn", handleCLIASN)
-router.route("GET", "/asn-org", handleCLIASNOrg)
 
 // Default browser handler (must be last)
 router.route("GET", "/", handleDefault)

@@ -40,34 +40,12 @@ export function renderHTML(data: HTMLData): string {
 
   const cmdItems: string[] = [
     `<span class="prompt">$</span>`,
-    `<a href="/" class="cmd">curl ${escapeHTML(host)}/</a>`,
+    `<a href="/" class="cmd">curl ${escapeHTML(host)}</a>`,
     `<span class="sep">|</span>`,
     `<a href="/ip" class="cmd">/ip</a>`,
+    `<span class="sep">|</span>`,
+    `<a href="/json" class="cmd">/json</a>`,
   ]
-  if (country) {
-    cmdItems.push(
-      `<span class="sep">|</span>`,
-      `<a href="/country" class="cmd">/country</a>`,
-      `<a href="/country-iso" class="cmd">/country-iso</a>`,
-    )
-  }
-  if (city) {
-    cmdItems.push(`<span class="sep">|</span>`, `<a href="/city" class="cmd">/city</a>`)
-  }
-  if (hasCoords) {
-    cmdItems.push(
-      `<span class="sep">|</span>`,
-      `<a href="/coordinates" class="cmd">/coordinates</a>`,
-    )
-  }
-  if (asn) {
-    cmdItems.push(
-      `<span class="sep">|</span>`,
-      `<a href="/asn" class="cmd">/asn</a>`,
-      `<a href="/asn-org" class="cmd">/asn-org</a>`,
-    )
-  }
-  cmdItems.push(`<span class="sep">|</span>`, `<a href="/json" class="cmd">/json</a>`)
 
   return `<!DOCTYPE html>
 <html lang="en">
