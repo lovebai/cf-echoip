@@ -90,6 +90,9 @@ code{font-family:"SF Mono","Fira Code","Fira Mono","Roboto Mono",monospace}
 .cmds .cmd{color:#333;cursor:pointer;border-radius:3px;padding:1px 5px;font-family:monospace;text-decoration:none}
 .cmds .cmd:hover{color:#0969da;background:#ddf4ff}
 .cmds .sep{color:#d0d7de;user-select:none;padding:0 2px}
+footer{margin-top:24px;font-size:12px;color:#888}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:#0969da;text-decoration:underline}
 @media (prefers-color-scheme:dark){
 html{color:#e6edf3;background:#0d1117}
 h1 a{color:#f0f6fc}
@@ -100,6 +103,8 @@ pre{background:#161b22;border-color:#30363d;color:#e6edf3}
 .cmds .cmd{color:#c9d1d9}
 .cmds .cmd:hover{color:#58a6ff;background:#1f2937}
 .cmds .sep{color:#30363d}
+footer{color:#6e7681}
+footer a:hover{color:#58a6ff}
 }
 </style>
 </head>
@@ -112,6 +117,7 @@ ${infoItems.join("\n")}
 <div class="cmds">
 ${cmdItems.join("\n")}
 </div>
+<footer><a href="https://github.com/lovebai/cf-echoip" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </body>
 </html>`
 }

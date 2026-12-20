@@ -105,6 +105,7 @@ test("html: title omits IP address and escapes all dynamic values", () => {
   assert.doesNotMatch(html, /<script>/)
   assert.match(html, /0\.0000, 0\.0000/)
   assert.match(html, /href="\/coordinates"/)
+  assert.match(html, /href="https:\/\/github\.com\/lovebai\/cf-echoip"/)
 })
 
 test("worker: end-to-end routing, XSS protection, CORS, and custom ?ip handling", async () => {
